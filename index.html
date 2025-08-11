@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRAW Academy - Student Certification Management</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ CRAW Academy</h1>
+            <p>Student Certification Management System</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Student Registration Form -->
+            <div class="form-section">
+                <h2 style="margin-bottom: 20px; color: #2c3e50;">📝 Student Registration</h2>
+                <form id="studentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentName">Full Name</label>
+                            <input type="text" id="studentName" placeholder="Enter student name">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentPhone">Phone Number</label>
+                            <input type="tel" id="studentPhone" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentEmail">Email Address</label>
+                            <input type="email" id="studentEmail" placeholder="Enter email address">
+                        </div>
+                        <div class="form-group">
+                            <label for="crowdId">Crowd ID</label>
+                            <input type="text" id="crowdId" placeholder="Enter crowd ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="joiningDate">Date of Joining</label>
+                            <input type="text" id="joiningDate" placeholder="DD/MM/YYYY">
+                        </div>
+                    </div>
+
+                    <div class="course-selection">
+                        <h3 style="margin-bottom: 15px; color: #2c3e50;">🎯 Select Courses</h3>
+                        <div class="course-grid">
+                            <div class="course-item">
+                                <input type="checkbox" id="linux" value="Linux">
+                                <label for="linux">🐧 Linux</label>
+                            </div>
+                            <div class="course-item">
+                                <input type="checkbox" id="networking" value="Networking">
+                                <label for="networking">🌐 Networking</label>
+                            </div>
+                            <div class="course-item">
+                                <input type="checkbox" id="python" value="Python">
+                                <label for="python">🐍 Python</label>
+                            </div>
+                            <div class="course-item">
+                                <input type="checkbox" id="ethical-hacking" value="Ethical Hacking">
+                                <label for="ethical-hacking">🔒 Ethical Hacking</label>
+                            </div>
+                            <div class="course-item">
+                                <input type="checkbox" id="apt" value="APT">
+                                <label for="apt">🎯 APT</label>
+                            </div>
+                            <div class="course-item">
+                                <input type="checkbox" id="wapt" value="WAPT">
+                                <label for="wapt">🕷️ WAPT</label>
+                            </div>
+                        </div>
+
+                        <div style="margin: 20px 0;">
+                            <button type="button" class="btn btn-info" onclick="selectAllCourses()">
+                                📚 Select All 6 Months Program
+                            </button>
+                        </div>
+
+                        <div class="custom-course">
+                            <input type="text" id="customCourse" placeholder="Add custom course...">
+                            <button type="button" class="btn btn-success" onclick="addCustomCourse()">➕ Add</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">✅ Register Student</button>
+                </form>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <h3 style="margin-bottom: 15px; color: #2c3e50;">🔍 Filters</h3>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="nameFilter">Filter by Name:</label>
+                        <select id="nameFilter">
+                            <option value="">All Names</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="courseFilter">Filter by Course:</label>
+                        <select id="courseFilter">
+                            <option value="">All Courses</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="statusFilter">Filter by Status:</label>
+                        <select id="statusFilter">
+                            <option value="">All Statuses</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <button class="btn btn-warning" onclick="clearAllFilters()">🔄 Clear Filters</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search students...">
+                <select id="sortBy" class="btn" style="background: #6c757d; color: white;">
+                    <option value="name">Sort by Name</option>
+                    <option value="course">Sort by Course Count</option>
+                    <option value="status">Sort by Completion</option>
+                    <option value="date">Sort by Joining Date</option>
+                </select>
+                <button class="btn btn-success" onclick="exportToExcel()">📊 Export Excel</button>
+                <button class="btn btn-danger" onclick="exportToPDF()">📄 Export PDF</button>
+                <button class="btn btn-secondary" onclick="clear_All_Data()">🗑️ Clear All Data</button>
+            </div>
+
+            <!-- Students Table -->
+            <div class="students-table">
+                <div class="table-responsive">
+                    <table id="studentsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Crowd ID</th>
+                                <th>Joining Date</th>
+                                <th>Courses</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-header">
+                    <h3>👤 Student Preview</h3>
+                    <div class="action-buttons">
+                        <button class="btn btn-warning btn-small" onclick="editStudent()">✏️ Edit</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteStudent()">🗑️ Delete</button>
+                        <button class="btn btn-success btn-small" onclick="downloadStudentPDF()">📄 Download PDF</button>
+                    </div>
+                </div>
+                <div class="preview-content" id="previewContent">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>✏️ Edit Student</h2>
+            <form id="editForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input type="text" id="editName">
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Phone Number</label>
+                        <input type="tel" id="editPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email Address</label>
+                        <input type="email" id="editEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="editCrowdId">Crowd ID</label>
+                        <input type="text" id="editCrowdId">
+                    </div>
+                    <div class="form-group">
+                        <label for="editJoiningDate">Date of Joining</label>
+                        <input type="text" id="editJoiningDate" placeholder="DD/MM/YYYY">
+                    </div>
+                </div>
+                <div id="editCoursesList"></div>
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">❌ Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96d7861077ac9a83',t:'MTc1NDkxMzExNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
